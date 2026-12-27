@@ -9,6 +9,8 @@ int main() {
     placid_lantern::approximate_information_entropy();
     placid_lantern::match_word_pattern_bijection();
     placid_lantern::dutch_flag_three_way();
+    placid_lantern::small_factorial();
+    placid_lantern::sum_range();
     ivory_beacon();
     hidden_thicket();
     return misty_crescent();
