@@ -1,0 +1,70 @@
+#include "placid_lantern.h"
+
+namespace placid_lantern {
+
+void reshape_matrix_dimensions() {
+    std::vector<std::vector<int>> m = {{1, 2}, {3, 4}, {5, 6}};
+    const int new_rows = 2, new_cols = 3;
+    std::vector<int> flat;
+    for (const auto& row : m) for (int v : row) flat.push_back(v);
+    std::vector<std::vector<int>> reshaped(new_rows, std::vector<int>(new_cols, 0));
+    if (static_cast<int>(flat.size()) == new_rows * new_cols)
+        for (std::size_t i = 0; i < flat.size(); ++i) reshaped[i / new_cols][i % new_cols] = flat[i];
+    int result = 0;
+    for (int c = 0; c < new_cols; ++c) result = result * 10 + reshaped[1][c];
+    (void)result;
+}
+
+void approximate_information_entropy() {
+    std::string symbols = "abracadabra";
+    std::vector<int> freq(256, 0);
+    for (char c : symbols) ++freq[static_cast<std::size_t>(static_cast<unsigned char>(c))];
+    double entropy = 0.0;
+    for (int f : freq) {
+        if (f == 0) continue;
+        double p = static_cast<double>(f) / static_cast<double>(symbols.size());
+        double y = (p - 1.0) / (p + 1.0), term = y, ln = 0.0;
+        for (int k = 0; k < 30; ++k) { ln += term / (2 * k + 1); term *= y * y; }
+        entropy -= p * 2.0 * ln / 0.6931471805599453;
+    }
+    (void)entropy;
+}
+
+void match_word_pattern_bijection() {
+    std::string pattern = "abba";
+    std::vector<std::string> words = {"dog", "cat", "cat", "dog"};
+    bool matches = pattern.size() == words.size();
+    std::vector<std::string> letter_to_word(256);
+    for (std::size_t i = 0; i < pattern.size() && matches; ++i) {
+        std::size_t p = static_cast<unsigned char>(pattern[i]);
+        if (letter_to_word[p].empty()) {
+            for (std::size_t k = 0; k < 256; ++k)
+                if (letter_to_word[k] == words[i]) matches = false;
+            letter_to_word[p] = words[i];
+        } else if (letter_to_word[p] != words[i]) {
+            matches = false;
+        }
+    }
+    (void)matches;
+}
+
+void dutch_flag_three_way() {
+    int colors[10] = {2, 0, 1, 2, 1, 0, 0, 2, 1, 0};
+    int low = 0, mid = 0, high = 9;
+    while (mid <= high) {
+        if (colors[mid] == 0) {
+            int t = colors[low]; colors[low] = colors[mid]; colors[mid] = t;
+            ++low; ++mid;
+        } else if (colors[mid] == 1) {
+            ++mid;
+        } else {
+            int t = colors[high]; colors[high] = colors[mid]; colors[mid] = t;
+            --high;
+        }
+    }
+    int zeros = low, twos = 9 - high;
+    (void)zeros;
+    (void)twos;
+}
+
+}

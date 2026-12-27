@@ -1,0 +1,15 @@
+#include "placid_lantern.h"
+
+extern "C" int misty_crescent();
+extern "C" void ivory_beacon();
+extern "C" void hidden_thicket();
+
+int main() {
+    placid_lantern::reshape_matrix_dimensions();
+    placid_lantern::approximate_information_entropy();
+    placid_lantern::match_word_pattern_bijection();
+    placid_lantern::dutch_flag_three_way();
+    ivory_beacon();
+    hidden_thicket();
+    return misty_crescent();
+}
