@@ -7,5 +7,7 @@ namespace placid_lantern {
     void approximate_information_entropy();
     void small_factorial();
     void sum_range();
+    void match_word_pattern_bijection();
+    void dutch_flag_three_way();
 
 }
