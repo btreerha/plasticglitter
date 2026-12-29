@@ -13,6 +13,8 @@ int main() {
     placid_lantern::dutch_flag_three_way();
     placid_lantern::cycle_sort_minimal_writes();
     placid_lantern::search_nearly_sorted_array();
+    placid_lantern::count_twin_prime_pairs();
+    placid_lantern::detect_cycle_directed_colors();
     ivory_beacon();
     hidden_thicket();
     return misty_crescent();

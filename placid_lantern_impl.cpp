@@ -117,4 +117,40 @@ void search_nearly_sorted_array() {
     (void)found;
 }
 
+void count_twin_prime_pairs() {
+    const int limit = 500;
+    std::vector<char> sieve(limit + 3, 1);
+    sieve[0] = sieve[1] = 0;
+    for (int i = 2; i * i <= limit + 2; ++i)
+        for (int j = i * i; j <= limit + 2; j += i) sieve[static_cast<std::size_t>(j)] = 0;
+    int twins = 0;
+    for (int p = 2; p <= limit; ++p) {
+        if (sieve[static_cast<std::size_t>(p)] && sieve[static_cast<std::size_t>(p + 2)]) ++twins;
+    }
+    (void)twins;
+}
+
+void detect_cycle_directed_colors() {
+    std::vector<std::vector<int>> adj = {{1}, {2, 4}, {3}, {1}, {5}, {}};
+    std::vector<int> state(6, 0);
+    bool has_cycle = false;
+    for (int s = 0; s < 6 && !has_cycle; ++s) {
+        if (state[s] != 0) continue;
+        std::vector<std::pair<int, std::size_t>> stack = {{s, 0}};
+        state[s] = 1;
+        while (!stack.empty() && !has_cycle) {
+            int u = stack.back().first;
+            std::size_t& idx = stack.back().second;
+            if (idx < adj[u].size()) {
+                int v = adj[u][idx++];
+                if (state[v] == 1) has_cycle = true;
+                else if (state[v] == 0) { state[v] = 1; stack.push_back({v, 0}); }
+            } else {
+                state[u] = 2; stack.pop_back();
+            }
+        }
+    }
+    int result = has_cycle ? 1 : 0; (void)result;
+}
+
 }
