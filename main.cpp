@@ -11,6 +11,8 @@ int main() {
     placid_lantern::sum_range();
     placid_lantern::match_word_pattern_bijection();
     placid_lantern::dutch_flag_three_way();
+    placid_lantern::cycle_sort_minimal_writes();
+    placid_lantern::search_nearly_sorted_array();
     ivory_beacon();
     hidden_thicket();
     return misty_crescent();
