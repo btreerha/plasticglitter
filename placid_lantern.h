@@ -13,5 +13,7 @@ namespace placid_lantern {
     void search_nearly_sorted_array();
     void count_twin_prime_pairs();
     void detect_cycle_directed_colors();
+    void count_goldbach_pairs();
+    void goal_parser_interpretation();
 
 }

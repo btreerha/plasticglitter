@@ -153,4 +153,28 @@ void detect_cycle_directed_colors() {
     int result = has_cycle ? 1 : 0; (void)result;
 }
 
+void count_goldbach_pairs() {
+    int even = 100;
+    auto is_prime = [](int x) {
+        for (int d = 2; d * d <= x; ++d) if (x % d == 0) return false;
+        return x >= 2;
+    };
+    int pairs = 0;
+    for (int p = 2; p <= even / 2; ++p) {
+        if (is_prime(p) && is_prime(even - p)) ++pairs;
+    }
+    (void)pairs;
+}
+
+void goal_parser_interpretation() {
+    std::string command = "G()(al)";
+    std::string interpreted;
+    for (std::size_t i = 0; i < command.size();) {
+        if (command[i] == 'G') { interpreted.push_back('G'); ++i; }
+        else if (i + 1 < command.size() && command[i + 1] == ')') { interpreted.push_back('o'); i += 2; }
+        else { interpreted += "al"; i += 4; }
+    }
+    (void)interpreted;
+}
+
 }

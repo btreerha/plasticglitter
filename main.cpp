@@ -15,6 +15,8 @@ int main() {
     placid_lantern::search_nearly_sorted_array();
     placid_lantern::count_twin_prime_pairs();
     placid_lantern::detect_cycle_directed_colors();
+    placid_lantern::count_goldbach_pairs();
+    placid_lantern::goal_parser_interpretation();
     ivory_beacon();
     hidden_thicket();
     return misty_crescent();
