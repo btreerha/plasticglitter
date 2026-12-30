@@ -60,25 +60,6 @@ void match_word_pattern_bijection() {
     (void)matches;
 }
 
-void dutch_flag_three_way() {
-    int colors[10] = {2, 0, 1, 2, 1, 0, 0, 2, 1, 0};
-    int low = 0, mid = 0, high = 9;
-    while (mid <= high) {
-        if (colors[mid] == 0) {
-            int t = colors[low]; colors[low] = colors[mid]; colors[mid] = t;
-            ++low; ++mid;
-        } else if (colors[mid] == 1) {
-            ++mid;
-        } else {
-            int t = colors[high]; colors[high] = colors[mid]; colors[mid] = t;
-            --high;
-        }
-    }
-    int zeros = low, twos = 9 - high;
-    (void)zeros;
-    (void)twos;
-}
-
 void cycle_sort_minimal_writes() {
     std::vector<int> perm = {4, 5, 2, 1, 3, 6, 8, 7};
     const std::size_t n = perm.size();
