@@ -60,44 +60,6 @@ void match_word_pattern_bijection() {
     (void)matches;
 }
 
-void cycle_sort_minimal_writes() {
-    std::vector<int> perm = {4, 5, 2, 1, 3, 6, 8, 7};
-    const std::size_t n = perm.size();
-    int writes = 0;
-    for (std::size_t start = 0; start + 1 < n; ++start) {
-        int item = perm[start];
-        std::size_t pos = start;
-        for (std::size_t i = start + 1; i < n; ++i) if (perm[i] < item) ++pos;
-        if (pos == start) continue;
-        while (item == perm[pos]) ++pos;
-        int t = perm[pos]; perm[pos] = item; item = t;
-        ++writes;
-        while (pos != start) {
-            pos = start;
-            for (std::size_t i = start + 1; i < n; ++i) if (perm[i] < item) ++pos;
-            while (item == perm[pos]) ++pos;
-            t = perm[pos]; perm[pos] = item; item = t;
-            ++writes;
-        }
-    }
-    (void)writes;
-}
-
-void search_nearly_sorted_array() {
-    int arr[9] = {10, 3, 40, 20, 50, 80, 70, 90, 100};
-    int target = 70;
-    int lo = 0, hi = 8, found = -1;
-    while (lo <= hi) {
-        int mid = (lo + hi) / 2;
-        if (arr[mid] == target) { found = mid; break; }
-        if (mid - 1 >= lo && arr[mid - 1] == target) { found = mid - 1; break; }
-        if (mid + 1 <= hi && arr[mid + 1] == target) { found = mid + 1; break; }
-        if (arr[mid] > target) hi = mid - 2;
-        else lo = mid + 2;
-    }
-    (void)found;
-}
-
 void count_twin_prime_pairs() {
     const int limit = 500;
     std::vector<char> sieve(limit + 3, 1);

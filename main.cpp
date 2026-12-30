@@ -10,8 +10,6 @@ int main() {
     placid_lantern::small_factorial();
     placid_lantern::sum_range();
     placid_lantern::match_word_pattern_bijection();
-    placid_lantern::cycle_sort_minimal_writes();
-    placid_lantern::search_nearly_sorted_array();
     placid_lantern::count_twin_prime_pairs();
     placid_lantern::detect_cycle_directed_colors();
     placid_lantern::count_goldbach_pairs();
