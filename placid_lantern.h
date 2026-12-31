@@ -8,7 +8,6 @@ namespace placid_lantern {
     void small_factorial();
     void sum_range();
     void match_word_pattern_bijection();
-    void detect_cycle_directed_colors();
     void count_goldbach_pairs();
     void goal_parser_interpretation();
 

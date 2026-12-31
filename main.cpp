@@ -10,7 +10,6 @@ int main() {
     placid_lantern::small_factorial();
     placid_lantern::sum_range();
     placid_lantern::match_word_pattern_bijection();
-    placid_lantern::detect_cycle_directed_colors();
     placid_lantern::count_goldbach_pairs();
     placid_lantern::goal_parser_interpretation();
     ivory_beacon();

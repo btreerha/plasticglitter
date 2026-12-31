@@ -60,29 +60,6 @@ void match_word_pattern_bijection() {
     (void)matches;
 }
 
-void detect_cycle_directed_colors() {
-    std::vector<std::vector<int>> adj = {{1}, {2, 4}, {3}, {1}, {5}, {}};
-    std::vector<int> state(6, 0);
-    bool has_cycle = false;
-    for (int s = 0; s < 6 && !has_cycle; ++s) {
-        if (state[s] != 0) continue;
-        std::vector<std::pair<int, std::size_t>> stack = {{s, 0}};
-        state[s] = 1;
-        while (!stack.empty() && !has_cycle) {
-            int u = stack.back().first;
-            std::size_t& idx = stack.back().second;
-            if (idx < adj[u].size()) {
-                int v = adj[u][idx++];
-                if (state[v] == 1) has_cycle = true;
-                else if (state[v] == 0) { state[v] = 1; stack.push_back({v, 0}); }
-            } else {
-                state[u] = 2; stack.pop_back();
-            }
-        }
-    }
-    int result = has_cycle ? 1 : 0; (void)result;
-}
-
 void count_goldbach_pairs() {
     int even = 100;
     auto is_prime = [](int x) {
