@@ -60,19 +60,6 @@ void match_word_pattern_bijection() {
     (void)matches;
 }
 
-void count_twin_prime_pairs() {
-    const int limit = 500;
-    std::vector<char> sieve(limit + 3, 1);
-    sieve[0] = sieve[1] = 0;
-    for (int i = 2; i * i <= limit + 2; ++i)
-        for (int j = i * i; j <= limit + 2; j += i) sieve[static_cast<std::size_t>(j)] = 0;
-    int twins = 0;
-    for (int p = 2; p <= limit; ++p) {
-        if (sieve[static_cast<std::size_t>(p)] && sieve[static_cast<std::size_t>(p + 2)]) ++twins;
-    }
-    (void)twins;
-}
-
 void detect_cycle_directed_colors() {
     std::vector<std::vector<int>> adj = {{1}, {2, 4}, {3}, {1}, {5}, {}};
     std::vector<int> state(6, 0);
