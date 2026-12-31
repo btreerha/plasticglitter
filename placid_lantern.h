@@ -7,7 +7,6 @@ namespace placid_lantern {
     void approximate_information_entropy();
     void small_factorial();
     void sum_range();
-    void match_word_pattern_bijection();
     void count_goldbach_pairs();
     void goal_parser_interpretation();
 
