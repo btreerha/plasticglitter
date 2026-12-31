@@ -11,6 +11,8 @@ int main() {
     placid_lantern::sum_range();
     placid_lantern::count_goldbach_pairs();
     placid_lantern::goal_parser_interpretation();
+    placid_lantern::match_word_pattern_bijection();
+    placid_lantern::dutch_flag_three_way();
     ivory_beacon();
     hidden_thicket();
     return misty_crescent();
