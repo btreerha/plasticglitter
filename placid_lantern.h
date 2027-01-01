@@ -11,5 +11,7 @@ namespace placid_lantern {
     void goal_parser_interpretation();
     void match_word_pattern_bijection();
     void dutch_flag_three_way();
+    void cycle_sort_minimal_writes();
+    void search_nearly_sorted_array();
 
 }
